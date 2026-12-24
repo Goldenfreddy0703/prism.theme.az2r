@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Prism theme for Arctic Zephyr 2 - Resurrection. On/off filters for one watchlist (gui/windows/library_filter.py). -->
+<window>
+	<defaultcontrol always="true">6150</defaultcontrol>
+	<coordinates>
+		<left>0</left>
+		<top>0</top>
+		<width>1920</width>
+		<height>1080</height>
+	</coordinates>
+	<controls>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<texture>p_white.png</texture>
+			<colordiffuse>E6000000</colordiffuse>
+			<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+		</control>
+		<control type="group">
+			<left>360</left>
+			<top>245</top>
+			<width>1200</width>
+			<height>590</height>
+			<animation type="WindowOpen">
+				<effect type="fade" start="0" end="100" time="300"/>
+				<effect type="slide" start="0,-40" end="0,0" time="350" tween="cubic" easing="out"/>
+			</animation>
+			<animation type="WindowClose">
+				<effect type="fade" start="100" end="0" time="150"/>
+				<effect type="slide" start="0,0" end="0,-20" time="150"/>
+			</animation>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1200</width>
+				<height>590</height>
+				<texture border="20">common/dialog.png</texture>
+				<colordiffuse>dialog_bg_100</colordiffuse>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1200</width>
+				<height>590</height>
+				<texture border="20">common/dialog-outline.png</texture>
+				<colordiffuse>dialog_fg_12</colordiffuse>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>28</top>
+				<width>1120</width>
+				<height>32</height>
+				<font>font_tiny_23</font>
+				<textcolor>dialog_fg_70</textcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+				<label>$ADDON[plugin.video.prism 31467]</label>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>60</top>
+				<width>1120</width>
+				<height>56</height>
+				<font>font_medium_bold</font>
+				<textcolor>dialog_fg_100</textcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$INFO[Window().Property(filter.heading)]</label>
+			</control>
+			<control type="list" id="6150">
+				<left>40</left>
+				<top>144</top>
+				<width>1120</width>
+				<height>252</height>
+				<onup>9001</onup>
+				<ondown>9001</ondown>
+				<orientation>vertical</orientation>
+				<scrolltime tween="sine" easing="out">200</scrolltime>
+				<preloaditems>2</preloaditems>
+				<itemlayout height="84">
+					<control type="label">
+						<left>28</left>
+						<top>0</top>
+						<width>960</width>
+						<height>72</height>
+						<font>font_tiny</font>
+						<textcolor>dialog_fg_100</textcolor>
+						<align>left</align>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="image">
+						<left>1028</left>
+						<top>18</top>
+						<width>64</width>
+						<height>36</height>
+						<texture>p_track.png</texture>
+						<colordiffuse>$VAR[ColorHighlight]</colordiffuse>
+						<visible>String.IsEqual(ListItem.Property(enabled),True)</visible>
+					</control>
+					<control type="image">
+						<left>1060</left>
+						<top>22</top>
+						<width>28</width>
+						<height>28</height>
+						<texture>p_dot.png</texture>
+						<colordiffuse>$VAR[ColorSelected]</colordiffuse>
+						<visible>String.IsEqual(ListItem.Property(enabled),True)</visible>
+					</control>
+					<control type="image">
+						<left>1028</left>
+						<top>18</top>
+						<width>64</width>
+						<height>36</height>
+						<texture>p_track_off.png</texture>
+						<colordiffuse>dialog_fg_70</colordiffuse>
+						<visible>!String.IsEqual(ListItem.Property(enabled),True)</visible>
+					</control>
+					<control type="image">
+						<left>1032</left>
+						<top>22</top>
+						<width>28</width>
+						<height>28</height>
+						<texture>p_dot.png</texture>
+						<colordiffuse>dialog_fg_70</colordiffuse>
+						<visible>!String.IsEqual(ListItem.Property(enabled),True)</visible>
+					</control>
+				</itemlayout>
+				<focusedlayout height="84" condition="!Control.HasFocus(6150)">
+					<control type="label">
+						<left>28</left>
+						<top>0</top>
+						<width>960</width>
+						<height>72</height>
+						<font>font_tiny</font>
+						<textcolor>dialog_fg_100</textcolor>
+						<align>left</align>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="image">
+						<left>1028</left>
+						<top>18</top>
+						<width>64</width>
+						<height>36</height>
+						<texture>p_track.png</texture>
+						<colordiffuse>$VAR[ColorHighlight]</colordiffuse>
+						<visible>String.IsEqual(ListItem.Property(enabled),True)</visible>
+					</control>
+					<control type="image">
+						<left>1060</left>
+						<top>22</top>
+						<width>28</width>
+						<height>28</height>
+						<texture>p_dot.png</texture>
+						<colordiffuse>$VAR[ColorSelected]</colordiffuse>
+						<visible>String.IsEqual(ListItem.Property(enabled),True)</visible>
+					</control>
+					<control type="image">
+						<left>1028</left>
+						<top>18</top>
+						<width>64</width>
+						<height>36</height>
+						<texture>p_track_off.png</texture>
+						<colordiffuse>dialog_fg_70</colordiffuse>
+						<visible>!String.IsEqual(ListItem.Property(enabled),True)</visible>
+					</control>
+					<control type="image">
+						<left>1032</left>
+						<top>22</top>
+						<width>28</width>
+						<height>28</height>
+						<texture>p_dot.png</texture>
+						<colordiffuse>dialog_fg_70</colordiffuse>
+						<visible>!String.IsEqual(ListItem.Property(enabled),True)</visible>
+					</control>
+				</focusedlayout>
+				<focusedlayout height="84" condition="Control.HasFocus(6150)">
+					<control type="group">
+						<left>0</left>
+						<top>0</top>
+						<width>1120</width>
+						<height>84</height>
+						<animation effect="zoom" start="95" end="100" center="auto" time="180" tween="cubic" easing="out">Focus</animation>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>1120</width>
+							<height>72</height>
+							<texture border="6">p_pill.png</texture>
+							<colordiffuse>$VAR[ColorHighlight]</colordiffuse>
+						</control>
+						<control type="label">
+							<left>28</left>
+							<top>0</top>
+							<width>960</width>
+							<height>72</height>
+							<font>font_tiny</font>
+							<textcolor>$VAR[ColorSelected]</textcolor>
+							<align>left</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="image">
+							<left>1028</left>
+							<top>18</top>
+							<width>64</width>
+							<height>36</height>
+							<texture>p_track.png</texture>
+							<colordiffuse>$VAR[ColorSelected]</colordiffuse>
+							<visible>String.IsEqual(ListItem.Property(enabled),True)</visible>
+						</control>
+						<control type="image">
+							<left>1060</left>
+							<top>22</top>
+							<width>28</width>
+							<height>28</height>
+							<texture>p_dot.png</texture>
+							<colordiffuse>$VAR[ColorHighlight]</colordiffuse>
+							<visible>String.IsEqual(ListItem.Property(enabled),True)</visible>
+						</control>
+						<control type="image">
+							<left>1028</left>
+							<top>18</top>
+							<width>64</width>
+							<height>36</height>
+							<texture>p_track_off.png</texture>
+							<colordiffuse>$VAR[ColorSelected]</colordiffuse>
+							<visible>!String.IsEqual(ListItem.Property(enabled),True)</visible>
+						</control>
+						<control type="image">
+							<left>1032</left>
+							<top>22</top>
+							<width>28</width>
+							<height>28</height>
+							<texture>p_dot.png</texture>
+							<colordiffuse>$VAR[ColorSelected]</colordiffuse>
+							<visible>!String.IsEqual(ListItem.Property(enabled),True)</visible>
+						</control>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="textbox">
+				<left>40</left>
+				<top>404</top>
+				<width>1120</width>
+				<height>76</height>
+				<font>font_tiny_23</font>
+				<textcolor>dialog_fg_90</textcolor>
+				<label>$INFO[Container(6150).ListItem.Property(description)]</label>
+			</control>
+			<control type="button" id="9001">
+				<left>940</left>
+				<top>494</top>
+				<width>220</width>
+				<height>60</height>
+				<texturefocus border="6" colordiffuse="$VAR[ColorHighlight]">p_pill.png</texturefocus>
+				<texturenofocus border="6" colordiffuse="dialog_fg_12">p_pill.png</texturenofocus>
+				<label>[UPPERCASE]$ADDON[plugin.video.prism 30459][/UPPERCASE]</label>
+				<font>font_tiny</font>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>0</textoffsetx>
+				<textcolor>dialog_fg_90</textcolor>
+				<focusedcolor>$VAR[ColorSelected]</focusedcolor>
+				<onup>6150</onup>
+				<ondown>6150</ondown>
+			</control>
+		</control>
+	</controls>
+</window>

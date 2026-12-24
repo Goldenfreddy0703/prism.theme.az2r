@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Prism theme for Arctic Zephyr 2 - Resurrection. Next episode prompt (gui/windows/still_watching.py). 3014 countdown bar. -->
+<window>
+	<defaultcontrol always="true">3001</defaultcontrol>
+	<onload>Dialog.Close(fullscreeninfo,true)</onload>
+	<onload>Dialog.Close(videoosd,true)</onload>
+	<coordinates>
+		<left>0</left>
+		<top>0</top>
+		<width>1920</width>
+		<height>1080</height>
+	</coordinates>
+	<controls>
+		<control type="group">
+			<left>1340</left>
+			<top>730</top>
+			<width>540</width>
+			<height>310</height>
+			<animation type="WindowOpen">
+				<effect type="fade" start="0" end="100" time="300"/>
+				<effect type="slide" start="0,100" end="0,0" time="350" tween="cubic" easing="out"/>
+			</animation>
+			<animation type="WindowClose">
+				<effect type="fade" start="100" end="0" time="150"/>
+				<effect type="slide" start="0,0" end="0,50" time="150"/>
+			</animation>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>540</width>
+				<height>310</height>
+				<texture border="20">common/dialog.png</texture>
+				<colordiffuse>dialog_bg_100</colordiffuse>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>540</width>
+				<height>310</height>
+				<texture border="20">common/dialog-outline.png</texture>
+				<colordiffuse>dialog_fg_12</colordiffuse>
+			</control>
+			<control type="image">
+				<left>20</left>
+				<top>22</top>
+				<width>150</width>
+				<height>84</height>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">$INFO[Window().Property(item.art.thumb)]</texture>
+				<fadetime>300</fadetime>
+				<visible>!String.IsEmpty(Window().Property(item.art.thumb))</visible>
+			</control>
+			<control type="image">
+				<left>20</left>
+				<top>22</top>
+				<width>150</width>
+				<height>84</height>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">$INFO[Window().Property(item.art.landscape)]</texture>
+				<fadetime>300</fadetime>
+				<visible>String.IsEmpty(Window().Property(item.art.thumb)) + !String.IsEmpty(Window().Property(item.art.landscape))</visible>
+			</control>
+			<control type="image">
+				<left>20</left>
+				<top>22</top>
+				<width>150</width>
+				<height>84</height>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">$INFO[Window().Property(item.art.fanart)]</texture>
+				<fadetime>300</fadetime>
+				<visible>String.IsEmpty(Window().Property(item.art.thumb)) + String.IsEmpty(Window().Property(item.art.landscape)) + !String.IsEmpty(Window().Property(item.art.fanart))</visible>
+			</control>
+			<control type="group">
+				<left>190</left>
+				<top>10</top>
+				<width>330</width>
+				<height>110</height>
+				<animation type="WindowOpen">
+					<effect type="fade" start="0" end="100" time="300" delay="180"/>
+					<effect type="slide" start="0,20" end="0,0" time="400" delay="180" tween="cubic" easing="out"/>
+				</animation>
+				<control type="label">
+					<left>0</left>
+					<top>0</top>
+					<width>330</width>
+					<height>34</height>
+					<font>font_tiny_23</font>
+					<textcolor>dialog_fg_90</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<label>[COLOR dialog_fg_100]$ADDON[plugin.video.prism 30559][/COLOR]</label>
+					<visible>!Integer.IsGreater(Player.TimeRemaining,59)</visible>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>0</top>
+					<width>330</width>
+					<height>34</height>
+					<font>font_tiny_23</font>
+					<textcolor>dialog_fg_100</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<label>$ADDON[plugin.video.prism 30210]</label>
+					<visible>Integer.IsGreater(Player.TimeRemaining,59)</visible>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>30</top>
+					<width>330</width>
+					<height>46</height>
+					<font>font_tiny_bold</font>
+					<textcolor>dialog_fg_100</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$INFO[Window().Property(item.info.title)]</label>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>76</top>
+					<width>330</width>
+					<height>34</height>
+					<font>font_tiny_23</font>
+					<textcolor>dialog_fg_90</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<label>$INFO[Window().Property(item.info.season),S]$INFO[Window().Property(item.info.episode), · E,   ]$INFO[Window().Property(item.info.tvshowtitle)]</label>
+					<visible>!String.IsEmpty(Window().Property(item.info.tvshowtitle))</visible>
+				</control>
+			</control>
+			<control type="progress" id="3014">
+				<left>20</left>
+				<top>122</top>
+				<width>500</width>
+				<height>3</height>
+				<texturebg colordiffuse="dialog_fg_12">p_white.png</texturebg>
+				<lefttexture/>
+				<midtexture colordiffuse="$VAR[ColorGradient]">p_white.png</midtexture>
+				<righttexture/>
+				<overlaytexture/>
+				<reveal>true</reveal>
+			</control>
+			<control type="button" id="3001">
+				<left>20</left>
+				<top>138</top>
+				<width>500</width>
+				<height>48</height>
+				<texturefocus border="6" colordiffuse="$VAR[ColorHighlight]">p_pill.png</texturefocus>
+				<texturenofocus border="6" colordiffuse="dialog_fg_12">p_pill.png</texturenofocus>
+				<label>[UPPERCASE]$ADDON[plugin.video.prism 30560][/UPPERCASE]</label>
+				<font>font_statusbar</font>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>0</textoffsetx>
+				<textcolor>dialog_fg_100</textcolor>
+				<focusedcolor>$VAR[ColorSelected]</focusedcolor>
+				<onup>3003</onup>
+				<ondown>3002</ondown>
+				<onleft>3003</onleft>
+				<onright>3002</onright>
+			</control>
+			<control type="button" id="3002">
+				<left>20</left>
+				<top>192</top>
+				<width>500</width>
+				<height>48</height>
+				<texturefocus border="6" colordiffuse="$VAR[ColorHighlight]">p_pill.png</texturefocus>
+				<texturenofocus border="6" colordiffuse="dialog_fg_12">p_pill.png</texturenofocus>
+				<label>[UPPERCASE]$ADDON[plugin.video.prism 30820][/UPPERCASE]</label>
+				<font>font_statusbar</font>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>0</textoffsetx>
+				<textcolor>dialog_fg_100</textcolor>
+				<focusedcolor>$VAR[ColorSelected]</focusedcolor>
+				<onup>3001</onup>
+				<ondown>3003</ondown>
+				<onleft>3001</onleft>
+				<onright>3003</onright>
+			</control>
+			<control type="button" id="3003">
+				<left>20</left>
+				<top>246</top>
+				<width>500</width>
+				<height>48</height>
+				<texturefocus border="6" colordiffuse="$VAR[ColorHighlight]">p_pill.png</texturefocus>
+				<texturenofocus border="6" colordiffuse="dialog_fg_12">p_pill.png</texturenofocus>
+				<label>[UPPERCASE]$ADDON[plugin.video.prism 30821][/UPPERCASE]</label>
+				<font>font_statusbar</font>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>0</textoffsetx>
+				<textcolor>dialog_fg_100</textcolor>
+				<focusedcolor>$VAR[ColorSelected]</focusedcolor>
+				<onup>3002</onup>
+				<ondown>3001</ondown>
+				<onleft>3002</onleft>
+				<onright>3001</onright>
+			</control>
+		</control>
+	</controls>
+</window>

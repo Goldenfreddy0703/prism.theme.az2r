@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Prism theme for Arctic Zephyr 2 - Resurrection. Backdrop held between playback steps (gui/windows/persistent_background.py). Same layout as get_sources.xml so the switch is seamless. -->
+<window type="dialog">
+	<animation effect="fade" time="350">WindowOpen</animation>
+	<coordinates>
+		<left>0</left>
+		<top>0</top>
+		<width>1920</width>
+		<height>1080</height>
+	</coordinates>
+	<controls>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<texture>p_white.png</texture>
+			<colordiffuse>main_bg_100</colordiffuse>
+		</control>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio>scale</aspectratio>
+			<texture background="true">$INFO[Window().Property(item.art.fanart)]</texture>
+			<fadetime>300</fadetime>
+		</control>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<texture>p_white.png</texture>
+			<colordiffuse>main_bg_70</colordiffuse>
+		</control>
+		<control type="image">
+			<left>310</left>
+			<top>220</top>
+			<width>1300</width>
+			<height>640</height>
+			<texture border="20">common/dialog.png</texture>
+			<colordiffuse>dialog_bg_100</colordiffuse>
+		</control>
+		<control type="image">
+			<left>310</left>
+			<top>220</top>
+			<width>1300</width>
+			<height>640</height>
+			<texture border="20">common/dialog-outline.png</texture>
+			<colordiffuse>dialog_fg_12</colordiffuse>
+		</control>
+		<control type="label">
+			<left>350</left>
+			<top>232</top>
+			<width>1000</width>
+			<height>54</height>
+			<font>font_medium_bold</font>
+			<textcolor>dialog_fg_100</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$INFO[Window().Property(item.info.tvshowtitle)]</label>
+			<visible>!String.IsEmpty(Window().Property(item.info.season))</visible>
+		</control>
+		<control type="label">
+			<left>350</left>
+			<top>232</top>
+			<width>1000</width>
+			<height>54</height>
+			<font>font_medium_bold</font>
+			<textcolor>dialog_fg_100</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$INFO[Window().Property(item.info.title)]</label>
+			<visible>String.IsEmpty(Window().Property(item.info.season))</visible>
+		</control>
+		<control type="label">
+			<left>350</left>
+			<top>288</top>
+			<width>1000</width>
+			<height>40</height>
+			<font>font_tiny</font>
+			<textcolor>dialog_fg_90</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>[COLOR dialog_fg_100]S$INFO[Window().Property(item.info.season)] · E$INFO[Window().Property(item.info.episode)][/COLOR]   $INFO[Window().Property(item.info.title)]</label>
+			<visible>!String.IsEmpty(Window().Property(item.info.season))</visible>
+		</control>
+		<control type="label">
+			<left>350</left>
+			<top>288</top>
+			<width>1000</width>
+			<height>40</height>
+			<font>font_tiny</font>
+			<textcolor>dialog_fg_90</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$INFO[Window().Property(item.info.genre)]</label>
+			<visible>String.IsEmpty(Window().Property(item.info.season))</visible>
+		</control>
+		<control type="grouplist">
+			<left>1270</left>
+			<top>254</top>
+			<width>300</width>
+			<height>36</height>
+			<orientation>horizontal</orientation>
+			<itemgap>14</itemgap>
+			<align>right</align>
+			<usecontrolcoords>true</usecontrolcoords>
+			<control type="image">
+				<width>26</width>
+				<height>36</height>
+				<aspectratio>keep</aspectratio>
+				<texture>p_star.png</texture>
+				<colordiffuse>FFFFCD3C</colordiffuse>
+				<visible>!String.IsEmpty(Window().Property(item.info.rating))</visible>
+			</control>
+			<control type="label">
+				<width>auto</width>
+				<height>36</height>
+				<font>font_tiny</font>
+				<textcolor>dialog_fg_100</textcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+				<label>$INFO[Window().Property(item.info.rating)]</label>
+				<visible>!String.IsEmpty(Window().Property(item.info.rating))</visible>
+			</control>
+			<control type="label">
+				<width>auto</width>
+				<height>36</height>
+				<font>font_tiny</font>
+				<textcolor>dialog_fg_90</textcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+				<label>$INFO[Window().Property(item.info.year)]</label>
+				<visible>!String.IsEmpty(Window().Property(item.info.year))</visible>
+			</control>
+			<control type="label">
+				<width>auto</width>
+				<height>36</height>
+				<font>font_tiny</font>
+				<textcolor>dialog_fg_90</textcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+				<label>$INFO[Window().Property(item.info.mpaa)]</label>
+				<visible>!String.IsEmpty(Window().Property(item.info.mpaa)) + !String.IsEqual(Window().Property(item.info.mpaa),None)</visible>
+			</control>
+		</control>
+		<control type="image">
+			<left>350</left>
+			<top>346</top>
+			<width>320</width>
+			<height>474</height>
+			<aspectratio>scale</aspectratio>
+			<texture background="true">$INFO[Window().Property(item.art.season.poster)]</texture>
+			<fadetime>300</fadetime>
+			<visible>!String.IsEmpty(Window().Property(item.art.season.poster))</visible>
+		</control>
+		<control type="image">
+			<left>350</left>
+			<top>346</top>
+			<width>320</width>
+			<height>474</height>
+			<aspectratio>scale</aspectratio>
+			<texture background="true">$INFO[Window().Property(item.art.tvshow.poster)]</texture>
+			<fadetime>300</fadetime>
+			<visible>String.IsEmpty(Window().Property(item.art.season.poster)) + !String.IsEmpty(Window().Property(item.art.tvshow.poster))</visible>
+		</control>
+		<control type="image">
+			<left>350</left>
+			<top>346</top>
+			<width>320</width>
+			<height>474</height>
+			<aspectratio>scale</aspectratio>
+			<texture background="true">$INFO[Window().Property(item.art.poster)]</texture>
+			<fadetime>300</fadetime>
+			<visible>String.IsEmpty(Window().Property(item.art.season.poster)) + String.IsEmpty(Window().Property(item.art.tvshow.poster)) + !String.IsEmpty(Window().Property(item.art.poster))</visible>
+		</control>
+		<control type="image">
+			<left>350</left>
+			<top>346</top>
+			<width>320</width>
+			<height>474</height>
+			<aspectratio>scale</aspectratio>
+			<texture background="true">$INFO[Window().Property(item.art.thumb)]</texture>
+			<fadetime>300</fadetime>
+			<visible>String.IsEmpty(Window().Property(item.art.season.poster)) + String.IsEmpty(Window().Property(item.art.tvshow.poster)) + String.IsEmpty(Window().Property(item.art.poster)) + !String.IsEmpty(Window().Property(item.art.thumb))</visible>
+		</control>
+		<control type="group">
+			<left>710</left>
+			<top>346</top>
+			<width>860</width>
+			<height>480</height>
+			<visible>!String.IsEmpty(Window().Property(notification_text))</visible>
+			<control type="image">
+				<left>394</left>
+				<top>164</top>
+				<width>72</width>
+				<height>72</height>
+				<texture>p_ring.png</texture>
+				<colordiffuse>dialog_fg_12</colordiffuse>
+			</control>
+			<control type="image">
+				<left>394</left>
+				<top>164</top>
+				<width>72</width>
+				<height>72</height>
+				<texture>p_arc.png</texture>
+				<colordiffuse>$VAR[ColorGradient]</colordiffuse>
+				<animation effect="rotate" start="360" end="0" center="auto" time="1100" loop="true" condition="true">Conditional</animation>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>256</top>
+				<width>780</width>
+				<height>44</height>
+				<font>font_tiny</font>
+				<textcolor>dialog_fg_90</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<label>$INFO[Window().Property(notification_text)]</label>
+			</control>
+		</control>
+	</controls>
+</window>
