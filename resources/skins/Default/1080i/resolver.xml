@@ -251,7 +251,7 @@
 					<textcolor>dialog_fg_70</textcolor>
 					<align>left</align>
 					<aligny>center</aligny>
-					<label>$INFO[Window().Property(source_provider)]   ·   [CAPITALIZE]$INFO[Window().Property(source_type)][/CAPITALIZE]$INFO[Window().Property(source_size),   ·   ]</label>
+					<label>$INFO[Window().Property(source_provider)]   ·   [CAPITALIZE]$INFO[Window().Property(source_type)][/CAPITALIZE]$INFO[Window().Property(source_size),   ·   ]$INFO[Window().Property(seeds),   ·   ,  $ADDON[plugin.video.prism 30486]]</label>
 				</control>
 				<control type="image">
 					<left>0</left>

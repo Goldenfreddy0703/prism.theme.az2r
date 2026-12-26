@@ -372,7 +372,7 @@
 							<textcolor>dialog_fg_70</textcolor>
 							<align>left</align>
 							<aligny>center</aligny>
-							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ][/CAPITALIZE]</label>
+							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ]$INFO[ListItem.Property(seeds),   ·   ,  $ADDON[plugin.video.prism 30486]][/CAPITALIZE]</label>
 						</control>
 						<control type="image">
 							<left>1110</left>
@@ -518,7 +518,7 @@
 							<textcolor>dialog_fg_70</textcolor>
 							<align>left</align>
 							<aligny>center</aligny>
-							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ][/CAPITALIZE]</label>
+							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ]$INFO[ListItem.Property(seeds),   ·   ,  $ADDON[plugin.video.prism 30486]][/CAPITALIZE]</label>
 						</control>
 						<control type="image">
 							<left>1110</left>
@@ -673,7 +673,7 @@
 								<align>left</align>
 								<aligny>center</aligny>
 								<scroll>true</scroll>
-								<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ][/CAPITALIZE]</label>
+								<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ]$INFO[ListItem.Property(seeds),   ·   ,  $ADDON[plugin.video.prism 30486]][/CAPITALIZE]</label>
 							</control>
 							<control type="image">
 								<left>1110</left>
